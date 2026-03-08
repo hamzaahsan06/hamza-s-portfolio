@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Code, Award, BookOpen } from "lucide-react";
+import { GraduationCap, BookOpen } from "lucide-react";
 
 const timeline = [
   {
@@ -19,19 +19,6 @@ const timeline = [
     title: "Started Bachelor's at NED University",
     desc: "Enrolled in Computer Systems Engineering at NED University of Engineering & Technology.",
     icon: BookOpen,
-  },
-  {
-    year: "2025",
-    title: "1st Semester Project",
-    desc: "Completed a School Management System as a semester project.",
-    icon: Code,
-    link: { label: "View on GitHub", url: "https://github.com/HamzaDoingCode" },
-  },
-  {
-    year: "2026",
-    title: "Learning Python & AI",
-    desc: "Currently expanding skills in Python, AI fundamentals, and backend development.",
-    icon: Award,
   },
 ];
 
@@ -74,16 +61,6 @@ const TimelineSection = () => {
                   <span className="text-xs text-primary font-heading tracking-wider">{item.year}</span>
                   <h3 className="font-heading font-semibold text-foreground mt-1">{item.title}</h3>
                   <p className="text-sm text-muted-foreground mt-1">{item.desc}</p>
-                  {item.link && (
-                    <a
-                      href={item.link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block mt-2 text-xs text-primary hover:underline"
-                    >
-                      {item.link.label} →
-                    </a>
-                  )}
                 </div>
               </motion.div>
             ))}

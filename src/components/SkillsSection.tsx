@@ -1,15 +1,15 @@
 import { motion } from "framer-motion";
 
 const skills = [
+  { name: "C/C++", level: 85 },
   { name: "Mathematical Analysis", level: 80 },
-  { name: "Computer Programming", level: 65 },
-  { name: "Backend Development", level: 55 },
-  { name: "Problem Solving", level: 70 },
-  { name: "Python", level: 45 },
-  { name: "C/C++", level: 50 },
+  { name: "Problem Solving", level: 75 },
+  { name: "Computer Programming", level: 70 },
+  { name: "Backend Development", level: 40 },
+  { name: "Python", level: 35 },
 ];
 
-const tags = ["Programming", "Backend", "Math", "Python", "C/C++", "Robotics", "AI", "Hardware", "Problem Solving"];
+const tags = ["C/C++", "Programming", "Backend", "Math", "Python", "Robotics", "AI", "Hardware", "Problem Solving"];
 
 const SkillsSection = () => {
   return (
@@ -47,7 +47,7 @@ const SkillsSection = () => {
                     whileInView={{ width: `${skill.level}%` }}
                     viewport={{ once: true }}
                     transition={{ duration: 1, delay: i * 0.1 }}
-                    className="h-full bg-gradient-to-r from-primary to-[hsl(38,90%,65%)] rounded-full"
+                    className="h-full bg-gradient-to-r from-primary to-[hsl(var(--sky-glow))] rounded-full"
                   />
                 </div>
               </motion.div>
