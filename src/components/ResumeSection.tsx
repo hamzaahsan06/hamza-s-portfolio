@@ -55,10 +55,6 @@ const ResumeSection = () => {
             </div>
             <ul className="space-y-4 text-sm text-muted-foreground">
               <li>
-                <span className="text-foreground font-medium">School Management System</span>
-                <br />1st Semester Project — Built a complete management system
-              </li>
-              <li>
                 <span className="text-foreground font-medium">Self-Learning</span>
                 <br />Currently learning Python, AI fundamentals, and backend development
               </li>
