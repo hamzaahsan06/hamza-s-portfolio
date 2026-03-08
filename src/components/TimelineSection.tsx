@@ -20,19 +20,6 @@ const timeline = [
     desc: "Enrolled in Computer Systems Engineering at NED University of Engineering & Technology.",
     icon: BookOpen,
   },
-  {
-    year: "2025",
-    title: "1st Semester Project",
-    desc: "Completed a School Management System as a semester project.",
-    icon: Code,
-    link: { label: "View on GitHub", url: "https://github.com/HamzaDoingCode" },
-  },
-  {
-    year: "2026",
-    title: "Learning Python & AI",
-    desc: "Currently expanding skills in Python, AI fundamentals, and backend development.",
-    icon: Award,
-  },
 ];
 
 const TimelineSection = () => {
