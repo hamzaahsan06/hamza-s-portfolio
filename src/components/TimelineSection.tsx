@@ -61,16 +61,6 @@ const TimelineSection = () => {
                   <span className="text-xs text-primary font-heading tracking-wider">{item.year}</span>
                   <h3 className="font-heading font-semibold text-foreground mt-1">{item.title}</h3>
                   <p className="text-sm text-muted-foreground mt-1">{item.desc}</p>
-                  {item.link && (
-                    <a
-                      href={item.link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block mt-2 text-xs text-primary hover:underline"
-                    >
-                      {item.link.label} →
-                    </a>
-                  )}
                 </div>
               </motion.div>
             ))}
