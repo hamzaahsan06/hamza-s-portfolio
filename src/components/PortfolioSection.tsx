@@ -8,18 +8,17 @@ const projects = [
     icon: Code2,
     github: "https://github.com/HamzaDoingCode",
   },
-  {
-    title: "Project Two",
-    desc: "Description of your next project goes here.",
-    icon: Code2,
-    github: "https://github.com/HamzaDoingCode",
-  },
-  {
-    title: "Project Three",
-    desc: "Description of another project goes here.",
-    icon: Code2,
-    github: "https://github.com/HamzaDoingCode",
-  },
+  // =============================================
+  // HOW TO ADD NEW PROJECTS:
+  // Copy the object above and change title, desc, and github URL.
+  // Example:
+  // {
+  //   title: "My New Project",
+  //   desc: "Brief description of the project.",
+  //   icon: Code2,
+  //   github: "https://github.com/HamzaDoingCode/repo-name",
+  // },
+  // =============================================
 ];
 
 const PortfolioSection = () => {

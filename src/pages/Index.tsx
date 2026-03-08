@@ -22,7 +22,7 @@ const Index = () => {
       <PortfolioSection />
       <GraphicsSection />
       <ResumeSection />
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
       <ContactSection />
       <Footer />
     </div>
