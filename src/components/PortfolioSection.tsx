@@ -4,7 +4,7 @@ import { ExternalLink, Github, Code2, BookOpen } from "lucide-react";
 const projects = [
   {
     title: "School Management System",
-    desc: "A complete management system built as a 1st semester project using C/C++.",
+    desc: "A complete school management system built using C/C++.",
     icon: Code2,
     github: "https://github.com/HamzaDoingCode/School-Management-System",
   },
