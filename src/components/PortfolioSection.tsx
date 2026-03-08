@@ -1,23 +1,22 @@
 import { motion } from "framer-motion";
-import { ExternalLink, Github, Code2 } from "lucide-react";
+import { ExternalLink, Github, Code2, BookOpen } from "lucide-react";
 
 const projects = [
   {
     title: "School Management System",
     desc: "A complete management system built as a 1st semester project using C/C++.",
     icon: Code2,
-    github: "https://github.com/HamzaDoingCode",
+    github: "https://github.com/HamzaDoingCode/School-Management-System",
+  },
+  {
+    title: "Library Management System",
+    desc: "A library management solution for organizing and tracking books efficiently.",
+    icon: BookOpen,
+    github: "https://github.com/HamzaDoingCode/Library-Management-System",
   },
   // =============================================
   // HOW TO ADD NEW PROJECTS:
-  // Copy the object above and change title, desc, and github URL.
-  // Example:
-  // {
-  //   title: "My New Project",
-  //   desc: "Brief description of the project.",
-  //   icon: Code2,
-  //   github: "https://github.com/HamzaDoingCode/repo-name",
-  // },
+  // { title: "Name", desc: "Description", icon: Code2, github: "https://github.com/..." },
   // =============================================
 ];
 
