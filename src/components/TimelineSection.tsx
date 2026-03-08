@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Code, Award, BookOpen } from "lucide-react";
+import { GraduationCap, BookOpen } from "lucide-react";
 
 const timeline = [
   {
