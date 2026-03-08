@@ -47,7 +47,7 @@ const SkillsSection = () => {
                     whileInView={{ width: `${skill.level}%` }}
                     viewport={{ once: true }}
                     transition={{ duration: 1, delay: i * 0.1 }}
-                    className="h-full bg-gradient-to-r from-primary to-[hsl(var(--sky-glow))] rounded-full"
+                    className="h-full bg-gradient-to-r from-primary to-[hsl(38,90%,65%)] rounded-full"
                   />
                 </div>
               </motion.div>
