@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { ImageIcon } from "lucide-react";
+import { ImageIcon, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import hayaDay from "@/assets/graphic-haya-day.png";
 import linkedinBanner from "@/assets/graphic-linkedin-banner.jpg";
 import quranicSession from "@/assets/graphic-quranic-session.jpg";
