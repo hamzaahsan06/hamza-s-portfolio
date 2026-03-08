@@ -84,6 +84,26 @@ const Navbar = () => {
                   {l.label}
                 </a>
               ))}
+              <div className="flex items-center gap-4 pt-2 border-t border-border mt-2">
+                <a
+                  href="https://github.com/HamzaDoingCode"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                  aria-label="GitHub"
+                >
+                  <Github size={18} />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/hamza-ahsan-3a2761367/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin size={18} />
+                </a>
+              </div>
             </div>
           </motion.div>
         )}
