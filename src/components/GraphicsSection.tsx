@@ -1,26 +1,24 @@
 import { motion } from "framer-motion";
 import { ImageIcon } from "lucide-react";
+import hayaDay from "@/assets/graphic-haya-day.png";
+import linkedinBanner from "@/assets/graphic-linkedin-banner.jpg";
+import quranicSession from "@/assets/graphic-quranic-session.jpg";
 
 const graphics = [
   {
-    title: "Design One",
-    desc: "Description of your graphic design work.",
-    image: "/placeholder.svg",
+    title: "Haya Day — Social Awareness",
+    desc: "Infographic poster designed for Islami Jamiat e Talba Shadman.",
+    image: hayaDay,
   },
   {
-    title: "Design Two",
-    desc: "Description of your graphic design work.",
-    image: "/placeholder.svg",
+    title: "LinkedIn Banner",
+    desc: "Professional banner design for a Computer System Engineer profile.",
+    image: linkedinBanner,
   },
   {
-    title: "Design Three",
-    desc: "Description of your graphic design work.",
-    image: "/placeholder.svg",
-  },
-  {
-    title: "Design Four",
-    desc: "Description of your graphic design work.",
-    image: "/placeholder.svg",
+    title: "Quranic Session Poster",
+    desc: "Event promotion poster for a Quranic session at Halqa Shadman Town.",
+    image: quranicSession,
   },
 ];
 
@@ -40,7 +38,7 @@ const GraphicsSection = () => {
           <p className="text-muted-foreground">A showcase of my graphic design work and creations</p>
         </motion.div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {graphics.map((item, i) => (
             <motion.div
               key={i}
@@ -50,7 +48,7 @@ const GraphicsSection = () => {
               transition={{ delay: i * 0.08 }}
               className="glass rounded-xl overflow-hidden group cursor-pointer hover:border-primary/50 transition-colors"
             >
-              <div className="aspect-square bg-secondary relative overflow-hidden">
+              <div className="aspect-[4/3] bg-secondary relative overflow-hidden">
                 <img
                   src={item.image}
                   alt={item.title}
@@ -60,9 +58,9 @@ const GraphicsSection = () => {
                   <ImageIcon className="w-8 h-8 text-primary" />
                 </div>
               </div>
-              <div className="p-4">
-                <h3 className="font-heading font-semibold text-foreground text-sm">{item.title}</h3>
-                <p className="text-xs text-muted-foreground mt-1">{item.desc}</p>
+              <div className="p-5">
+                <h3 className="font-heading font-semibold text-foreground">{item.title}</h3>
+                <p className="text-sm text-muted-foreground mt-1">{item.desc}</p>
               </div>
             </motion.div>
           ))}
