@@ -66,6 +66,16 @@ const GraphicsSection = () => {
             </motion.div>
           ))}
         </div>
+
+        <div className="text-center mt-10">
+          <Link
+            to="/graphics"
+            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-heading text-sm font-semibold hover:opacity-90 transition-opacity"
+          >
+            View Full Gallery
+            <ArrowRight size={16} />
+          </Link>
+        </div>
       </div>
     </section>
   );
