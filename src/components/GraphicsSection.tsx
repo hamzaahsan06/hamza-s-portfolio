@@ -1,29 +1,20 @@
-import { motion } from "framer-motion";
-import { ImageIcon, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
+import { ArrowRight, X } from "lucide-react";
+import { useState } from "react";
 import hayaDay from "@/assets/graphic-haya-day.png";
 import linkedinBanner from "@/assets/graphic-linkedin-banner.jpg";
 import quranicSession from "@/assets/graphic-quranic-session.jpg";
 
 const graphics = [
-  {
-    title: "Haya Day — Social Awareness",
-    desc: "Infographic poster designed for Islami Jamiat e Talba Shadman.",
-    image: hayaDay,
-  },
-  {
-    title: "LinkedIn Banner",
-    desc: "Professional banner design for a Computer System Engineer profile.",
-    image: linkedinBanner,
-  },
-  {
-    title: "Quranic Session Poster",
-    desc: "Event promotion poster for a Quranic session at Halqa Shadman Town.",
-    image: quranicSession,
-  },
+  { title: "Haya Day — Social Awareness", image: hayaDay },
+  { title: "LinkedIn Banner", image: linkedinBanner },
+  { title: "Quranic Session Poster", image: quranicSession },
 ];
 
 const GraphicsSection = () => {
+  const [selected, setSelected] = useState<number | null>(null);
+
   return (
     <section id="graphics" className="section-padding">
       <div className="container mx-auto">
@@ -36,33 +27,34 @@ const GraphicsSection = () => {
           <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
             Graphic <span className="text-gradient">Design</span>
           </h2>
-          <p className="text-muted-foreground">A showcase of my graphic design work and creations</p>
+          <p className="text-muted-foreground">
+            A selection of my design work — click to expand
+          </p>
         </motion.div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Horizontal scroll strip */}
+        <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-4 px-4">
           {graphics.map((item, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="glass rounded-xl overflow-hidden group cursor-pointer hover:border-primary/50 transition-colors"
+              transition={{ delay: i * 0.1 }}
+              onClick={() => setSelected(i)}
+              className="flex-shrink-0 w-72 sm:w-80 snap-center cursor-pointer group"
             >
-              <div className="aspect-[4/3] bg-secondary relative overflow-hidden">
+              <div className="rounded-xl overflow-hidden border border-border/50 hover:border-primary/50 transition-colors">
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
+                  loading="lazy"
                 />
-                <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <ImageIcon className="w-8 h-8 text-primary" />
-                </div>
               </div>
-              <div className="p-5">
-                <h3 className="font-heading font-semibold text-foreground">{item.title}</h3>
-                <p className="text-sm text-muted-foreground mt-1">{item.desc}</p>
-              </div>
+              <p className="text-sm font-heading text-muted-foreground mt-3 text-center group-hover:text-foreground transition-colors">
+                {item.title}
+              </p>
             </motion.div>
           ))}
         </div>
@@ -70,13 +62,49 @@ const GraphicsSection = () => {
         <div className="text-center mt-10">
           <Link
             to="/graphics"
-            className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-heading text-sm font-semibold hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors font-heading"
           >
-            View Full Gallery
-            <ArrowRight size={16} />
+            View full gallery
+            <ArrowRight size={14} />
           </Link>
         </div>
       </div>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {selected !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelected(null)}
+            className="fixed inset-0 z-50 bg-background/90 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-3xl w-full"
+            >
+              <button
+                onClick={() => setSelected(null)}
+                className="absolute -top-12 right-0 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <X size={24} />
+              </button>
+              <img
+                src={graphics[selected].image}
+                alt={graphics[selected].title}
+                className="w-full h-auto rounded-xl"
+              />
+              <p className="text-center font-heading text-foreground mt-4 text-sm">
+                {graphics[selected].title}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };
