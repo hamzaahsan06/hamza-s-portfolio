@@ -13,6 +13,7 @@ const ContactSection = () => {
     const formData = new FormData();
   
     formData.append("access_key", "f5ed7015-c787-4e00-bd61-132fa76e9b64");
+    formData.append("from_name", form.name);
     formData.append("name", form.name);
     formData.append("email", form.email);
     formData.append("message", form.message);
