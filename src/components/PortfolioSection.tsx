@@ -4,15 +4,15 @@ import { ExternalLink, Github, Code2, BookOpen } from "lucide-react";
 const projects = [
   {
     title: "School Management System",
-    desc: "A complete school management system built using C/C++.",
+    desc: "A comprehensive C++ school management system covering students, teachers, finances, exams, and attendance tracking.",
     icon: Code2,
     github: "https://github.com/hamzaahsan06/School-Management-System",
   },
   {
-    title: "Library Management System",
-    desc: "A library management solution for organizing and tracking books efficiently.",
+    title: "Library And Resource Management System",
+    desc: "A full-featured C++ console app for managing library resources across multiple user roles, with persistent CSV-based data storage.",
     icon: BookOpen,
-    github: "https://github.com/hamzaahsan06/Library-Management-System",
+    github: "https://github.com/hamzaahsan06/Library-Resource-Management-System",
   },
   // =============================================
   // HOW TO ADD NEW PROJECTS:
@@ -33,7 +33,7 @@ const PortfolioSection = () => {
           <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
             My <span className="text-gradient">Projects</span>
           </h2>
-          <p className="text-muted-foreground">Click on any project to view the GitHub repository</p>
+          <p className="text-muted-foreground">A collection of projects built through dedicated development hours and continuous learning. Click on any project link to check out the GitHub repository.</p>
         </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

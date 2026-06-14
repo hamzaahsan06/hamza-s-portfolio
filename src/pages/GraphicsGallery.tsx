@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
+import islamicEvent from "@/assets/islamic-event.png";
+import kidsEvent from "@/assets/Kids-islamic-event.png";
+import youthEvent from "@/assets/youth-islamic-event.png";
 import hayaDay from "@/assets/graphic-haya-day.png";
 import linkedinBanner from "@/assets/graphic-linkedin-banner.jpg";
 import quranicSession from "@/assets/graphic-quranic-session.jpg";
@@ -23,9 +26,24 @@ const graphics = [
     image: linkedinBanner,
   },
   {
-    title: "Quranic Session Poster",
+    title: "Quranic Session Post",
     desc: "Event promotion poster for a Quranic session at Halqa Shadman Town.",
     image: quranicSession,
+  },
+  {
+    title: "Youth Islamic Event Post",
+    desc: "Promotion poster for an Islamic session for the youth of Islami Jamiat e Talba.",
+    image: youthEvent,
+  },
+    {
+    title: "Kids Islamic Event Post",
+    desc: "Promotion poster for an Islamic lecture organized for kids. ",
+    image: kidsEvent,
+  },
+    {
+    title: "Islamic campaign post",
+    desc: "Event promotion post featuring a Quranic verse campaign, organized for 10 days.",
+    image: islamicEvent,
   },
 ];
 
