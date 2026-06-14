@@ -6,13 +6,13 @@ const projects = [
     title: "School Management System",
     desc: "A complete school management system built using C/C++.",
     icon: Code2,
-    github: "https://github.com/HamzaDoingCode/School-Management-System",
+    github: "https://github.com/hamzaahsan06/School-Management-System",
   },
   {
     title: "Library Management System",
     desc: "A library management solution for organizing and tracking books efficiently.",
     icon: BookOpen,
-    github: "https://github.com/HamzaDoingCode/Library-Management-System",
+    github: "https://github.com/hamzaahsan06/Library-Management-System",
   },
   // =============================================
   // HOW TO ADD NEW PROJECTS:

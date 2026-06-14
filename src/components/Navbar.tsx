@@ -35,7 +35,7 @@ const Navbar = () => {
           ))}
           <div className="flex items-center gap-3 ml-2 border-l border-border pl-4">
             <a
-              href="https://github.com/HamzaDoingCode"
+              href="https://github.com/hamzaahsan06"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"
@@ -86,7 +86,7 @@ const Navbar = () => {
               ))}
               <div className="flex items-center gap-4 pt-2 border-t border-border mt-2">
                 <a
-                  href="https://github.com/HamzaDoingCode"
+                  href="https://github.com/hamzaahsan06"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-muted-foreground hover:text-primary transition-colors"
