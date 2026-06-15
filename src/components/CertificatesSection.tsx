@@ -16,7 +16,7 @@ const CertificatesSection = () => {
             Licenses & <span className="text-gradient">Certifications</span>
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed mb-8">
-            A validation of my technical competence, academic milestones, and specialized engineering training programs. Feel free to explore my verified credentials.
+            A showcase of my verified technical skills, academic accomplishments, and specialized engineering training. Assess my proven qualifications.
           </p>
           <Link
             to="/certificates"

@@ -21,9 +21,9 @@ const Index = () => {
       <SkillsSection />
       <TimelineSection />
       <PortfolioSection />
-      <GraphicsSection />
-      <ResumeSection />
       <CertificatesSection />
+      <ResumeSection />
+      <GraphicsSection />
       <ContactSection />
       <Footer />
     </div>
