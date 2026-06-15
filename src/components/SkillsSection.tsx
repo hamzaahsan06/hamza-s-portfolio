@@ -1,15 +1,18 @@
 import { motion } from "framer-motion";
 
 const skills = [
-  { name: "C/C++", level: 85 },
   { name: "Mathematical Analysis", level: 80 },
   { name: "Problem Solving", level: 75 },
   { name: "Computer Programming", level: 70 },
   { name: "Backend Development", level: 40 },
   { name: "Python", level: 35 },
+  { name: "Teaching", level: 70 },
+  { name: "Project Management", level: 80 },
+
+
 ];
 
-const tags = ["C/C++", "Programming", "Backend", "Math", "Python", "Robotics", "AI", "Hardware", "Problem Solving"];
+const tags = ["Programming", "Backend", "Math", "Python", "Robotics", "AI", "Hardware", "Problem Solving"];
 
 const SkillsSection = () => {
   return (
