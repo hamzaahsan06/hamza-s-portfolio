@@ -33,7 +33,9 @@ const PortfolioSection = () => {
           <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
             My <span className="text-gradient">Projects</span>
           </h2>
-          <p className="text-muted-foreground">A collection of projects built through dedicated development hours and continuous learning. Click on any project link to check out the GitHub repository.</p>
+          <p className="text-muted-foreground">
+          A collection of projects built through dedicated development hours and continuous learning. Click on any project link to check out the GitHub repository.
+          </p>
         </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
