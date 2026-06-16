@@ -18,7 +18,7 @@ const HeroSection = () => {
             <span className="text-gradient">Hamza Ahsan</span>
           </h1>
           <p className="text-muted-foreground leading-relaxed mb-8 max-w-lg">
-            I'm pursuing a Bachelor's in Computer Systems Engineering at NED University, where I am continuously expanding my expertise in backend systems and scalable architectures. I have engineered several core projects to put theory into practice. My long-term goal is to develop intelligent systems in <strong className="text-primary font-semibold">Artificial Intelligence</strong> and <strong className="text-primary font-semibold">Robotics</strong>.
+            I'm pursuing a Bachelor's in Computer Systems Engineering at NED University, where I am continuously expanding my expertise in backend systems and scalable architectures. I have engineered several core projects to put theory into practice. My long-term vision is focused on bridging backend engineering with advanced artificial intelligence and robotics.
           </p>
           <div className="flex gap-4 flex-wrap">
             <a
