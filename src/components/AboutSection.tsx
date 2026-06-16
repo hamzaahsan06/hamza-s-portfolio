@@ -4,7 +4,7 @@ import { Code, Cpu, BookOpen, Target } from "lucide-react";
 const items = [
   { icon: Code, title: "Backend Development", desc: "Passionate about server-side programming and building robust systems." },
   { icon: Cpu, title: "AI & Robotics", desc: "Long-term goal to work at the intersection of artificial intelligence and robotics." },
-  { icon: BookOpen, title: "Continuous Learner", desc: "Currently learning Python alongside my engineering degree program." },
+  { icon: BookOpen, title: "Continuous Learner", desc: "Exploring the intersection of software and hardware to prepare for the future of AI." },
   { icon: Target, title: "Problem Solver", desc: "Enjoy solving problems using math and engineering principles." },
 ];
 
@@ -22,9 +22,9 @@ const AboutSection = () => {
           <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
             About <span className="text-gradient">Me</span>
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          {/* <p className="text-muted-foreground max-w-2xl mx-auto">
             I am a passionate and hardworking student studying Computer Systems Engineering at NED University. I graduated from college and high school with top A+ grades. I enjoy working with both software and hardware and am interested in robotics, where software and hardware come together to create something amazing.
-          </p>
+          </p> */}
         </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
