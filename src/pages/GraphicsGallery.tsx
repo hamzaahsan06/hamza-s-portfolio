@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, X } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -45,15 +45,25 @@ const graphics = [
 const GraphicsGallery = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [isZoomedIn, setIsZoomedIn] = useState<boolean>(false);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleCloseModal = () => {
     setSelectedImage(null);
     setIsZoomedIn(false);
   };
 
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isZoomedIn || !containerRef.current) return;
+    const { left, top, width, height } = containerRef.current.getBoundingClientRect();
+    // Calculate mouse position relative to container percentages
+    const x = ((e.clientX - left) / width - 0.5) * -100;
+    const y = ((e.clientY - top) / height - 0.5) * -100;
+    setMousePos({ x, y });
+  };
+
   return (
     <div className="min-h-screen bg-background relative">
-      {/* Header */}
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">
         <div className="container mx-auto flex items-center gap-4 py-4 px-4">
           <Link
@@ -69,7 +79,6 @@ const GraphicsGallery = () => {
         </div>
       </header>
 
-      {/* Gallery Grid Framework */}
       <main className="container mx-auto px-4 py-12">
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           {graphics.map((item, i) => (
@@ -100,7 +109,6 @@ const GraphicsGallery = () => {
         </div>
       </main>
 
-      {/* LIGHTBOX MODAL WITH DRAGGABLE ZOOM OVERRIDES */}
       <AnimatePresence>
         {selectedImage && (
           <motion.div
@@ -110,7 +118,6 @@ const GraphicsGallery = () => {
             onClick={handleCloseModal}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-background/90 backdrop-blur-md cursor-default select-none"
           >
-            {/* Top-Right Absolute Close Button */}
             <button 
               onClick={handleCloseModal}
               className="absolute top-6 right-6 p-2 rounded-full bg-secondary/80 text-foreground border border-border hover:bg-secondary transition-colors z-[110] cursor-pointer"
@@ -118,8 +125,10 @@ const GraphicsGallery = () => {
               <X size={20} />
             </button>
 
-            {/* Viewport Mask Container */}
             <div 
+              ref={containerRef}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={() => !isZoomedIn && setMousePos({ x: 0, y: 0 })}
               className="relative max-w-4xl max-h-[85vh] w-full h-full flex items-center justify-center overflow-hidden rounded-xl border border-border bg-background/40"
               onClick={(e) => e.stopPropagation()} 
             >
@@ -127,17 +136,14 @@ const GraphicsGallery = () => {
                 src={selectedImage}
                 alt="Expanded Preview"
                 animate={{ 
-                  scale: isZoomedIn ? 2.2 : 1,
+                  scale: isZoomedIn ? 2 : 1,
+                  x: isZoomedIn ? mousePos.x : 0,
+                  y: isZoomedIn ? mousePos.y : 0
                 }}
-                drag={isZoomedIn}
-                dragConstraints={{ top: -300, bottom: 300, left: -400, right: 400 }}
-                dragElastic={0.1}
-                dragMomentum={true}
-                onTap={() => {
-                  setIsZoomedIn(!isZoomedIn);
-                }}
-                className={`max-w-full max-h-[85vh] object-contain block mx-auto transition-transform duration-100 ${
-                  isZoomedIn ? "cursor-move" : "cursor-zoom-in"
+                transition={{ type: "spring", damping: 30, stiffness: 250 }}
+                onClick={() => setIsZoomedIn(!isZoomedIn)}
+                className={`max-w-full max-h-[85vh] object-contain block mx-auto ${
+                  isZoomedIn ? "cursor-zoom-out" : "cursor-zoom-in"
                 }`}
               />
             </div>
