@@ -20,8 +20,15 @@ const certificates = [
 ];
 
 const CertificatesGallery = () => {
-    // State to track which certificate image is currently selected for the modal preview
+    // Tracks which certificate image is active in the modal backdrop view
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    // Tracks if the user has clicked the image to enter detailed high-magnification zoom mode
+    const [isZoomedIn, setIsZoomedIn] = useState<boolean>(false);
+
+    const handleCloseModal = () => {
+        setSelectedImage(null);
+        setIsZoomedIn(false); // Reset macro zoom state on complete module closure
+    };
 
     return (
         <div className="min-h-screen bg-background relative">
@@ -60,7 +67,6 @@ const CertificatesGallery = () => {
                                     className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                     loading="lazy"
                                 />
-                                {/* Soft overlay appearance on card hover */}
                                 <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                             </div>
                             <div className="p-4">
@@ -76,37 +82,44 @@ const CertificatesGallery = () => {
                 </div>
             </main>
 
-            {/* 🎬 LIGHTBOX MODAL DETACHED PORTAL */}
+            {/* 🎬 LIGHTBOX MODAL WITH DEEP CONTROLS */}
             <AnimatePresence>
                 {selectedImage && (
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        onClick={() => setSelectedImage(null)} // Closes out the module when background overlay backdrop is clicked
-                        className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-background/70 backdrop-blur-md cursor-zoom-out"
+                        onClick={handleCloseModal} // Clicking the background completely exits/pops-out the image
+                        className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-background/80 backdrop-blur-md cursor-default"
                     >
-                        {/* Optional Close Assist Button Element Top-Right */}
+                        {/* Universal Top-Right Close Button */}
                         <button 
-                            onClick={() => setSelectedImage(null)}
+                            onClick={handleCloseModal}
                             className="absolute top-6 right-6 p-2 rounded-full bg-secondary/80 text-foreground border border-border hover:bg-secondary transition-colors z-50 cursor-pointer"
                         >
                             <X size={20} />
                         </button>
 
-                        {/* High-Resolution Dynamic Image View Area Container */}
+                        {/* Image Canvas Box Area */}
                         <motion.div
                             initial={{ scale: 0.95, y: 15 }}
                             animate={{ scale: 1, y: 0 }}
                             exit={{ scale: 0.95, y: 15 }}
                             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                            onClick={(e) => e.stopPropagation()} // Safe-stopping bubble pointer events so clicking the photo itself doesn't trigger closure
-                            className="relative max-w-4xl max-h-[85vh] rounded-xl overflow-hidden shadow-2xl border border-border bg-background/50 cursor-default"
+                            onClick={(e) => {
+                                e.stopPropagation(); // Safe-stopping bubble pointer closures to background click bounds
+                                setIsZoomedIn(!isZoomedIn); // Toggles target structural zoom
+                            }} 
+                            className="relative max-w-4xl max-h-[85vh] rounded-xl overflow-hidden shadow-2xl border border-border bg-background/50 select-none transition-all duration-300"
                         >
-                            <img
+                            <motion.img
                                 src={selectedImage}
                                 alt="Expanded Certificate Preview"
-                                className="w-full h-auto max-h-[85vh] object-contain block mx-auto select-none"
+                                animate={{ scale: isZoomedIn ? 1.4 : 1 }} // Scales content on click for direct evaluation
+                                transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                                className={`w-full h-auto max-h-[85vh] object-contain block mx-auto ${
+                                    isZoomedIn ? "cursor-zoom-out" : "cursor-zoom-in"
+                                }`}
                             />
                         </motion.div>
                     </motion.div>
