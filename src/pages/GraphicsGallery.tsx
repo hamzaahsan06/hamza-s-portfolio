@@ -17,7 +17,7 @@ const graphics = [
   },
   {
     title: "LinkedIn Banner",
-    desc: "Professional banner design for a Computer System Engineer profile.",
+    desc: "Professional banner design for a Computer Systems student profile.",
     image: linkedinBanner,
   },
   {
