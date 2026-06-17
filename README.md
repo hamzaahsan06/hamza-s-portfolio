@@ -2,18 +2,20 @@
 
 A premium, modern portfolio website built to showcase the intersection of systematic engineering and creative digital design. This repository serves as a professional portfolio featuring software projects, verified certifications, and a full-scale graphic design gallery.
 
-[![Deployment Status](https://img.shields.io/badge/Deployment-Vercel-success?style=flat&logo=vercel)](https://vercel.com)
-[![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20TypeScript%20%7C%20Tailwind-blue?style=flat)](https://react.dev)
-[![Animations](https://img.shields.io/badge/Animations-Framer%20Motion-purple?style=flat&logo=framer)](https://www.framer.com/motion/)
-
 ---
 
-## 🚀 Key Features
+## Key Features
 
-* **Cinematic Hero Interface:** Features premium high-end typography reveals and fluid layout entries utilizing advanced cubic-bezier motion curves.
-* **Dynamic 3D Tilt Galleries:** Interactive showcase for certificates and graphic designs that realistically tilt in 3D perspective based on real-time mouse coordinates.
-* **Fully Responsive Masonry Layouts:** Beautifully optimized multi-column layout frameworks for displaying high-quality visuals cleanly across mobile, tablet, and desktop screens.
-* **Modular Codebase:** Optimized using React, TypeScript path aliases (`@/*`), and standalone components to ensure maintainability and blazing-fast loading speeds.
+- **Scroll-triggered Animations** — Every section fades and slides into view as the user scrolls, powered by Framer Motion's `whileInView`
+- **Animated Skill Bars** — Progress bars fill with a gradient sweep on scroll to visually represent proficiency levels
+- **Alternating Timeline** — Academic journey rendered as an interactive vertical timeline with alternating left/right layout
+- **Contact Form** — Functional message form integrated with Web3Forms API with loading and success states
+- **Certificates Gallery** — Dedicated gallery page
+- **Graphics Gallery** — Separate page showcasing graphic design work
+- **Resume Download** — One-click resume download with education and experience summary inline
+- **Responsive Navbar** — Sticky glassmorphism navbar with animated mobile drawer and GitHub/LinkedIn links
+- **Glassmorphism UI** — Consistent frosted-glass card style with backdrop blur across all sections
+- **Dark Theme** — Deep navy dark theme with gold accent color throughout
 
 ---
 
