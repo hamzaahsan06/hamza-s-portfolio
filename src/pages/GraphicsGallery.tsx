@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, X } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -44,26 +44,14 @@ const graphics = [
 
 const GraphicsGallery = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [isZoomedIn, setIsZoomedIn] = useState<boolean>(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleCloseModal = () => {
     setSelectedImage(null);
-    setIsZoomedIn(false);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isZoomedIn || !containerRef.current) return;
-    const { left, top, width, height } = containerRef.current.getBoundingClientRect();
-    // Calculate mouse position relative to container percentages
-    const x = ((e.clientX - left) / width - 0.5) * -100;
-    const y = ((e.clientY - top) / height - 0.5) * -100;
-    setMousePos({ x, y });
   };
 
   return (
     <div className="min-h-screen bg-background relative">
+      {/* Header */}
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">
         <div className="container mx-auto flex items-center gap-4 py-4 px-4">
           <Link
@@ -79,6 +67,7 @@ const GraphicsGallery = () => {
         </div>
       </header>
 
+      {/* Gallery Grid Framework */}
       <main className="container mx-auto px-4 py-12">
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
           {graphics.map((item, i) => (
@@ -91,7 +80,7 @@ const GraphicsGallery = () => {
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
@@ -109,6 +98,7 @@ const GraphicsGallery = () => {
         </div>
       </main>
 
+      {/* CLEAN POPUP LIGHTBOX */}
       <AnimatePresence>
         {selectedImage && (
           <motion.div
@@ -116,37 +106,31 @@ const GraphicsGallery = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleCloseModal}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-background/90 backdrop-blur-md cursor-default select-none"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-background/90 backdrop-blur-md cursor-pointer select-none"
           >
+            {/* Close Button */}
             <button 
               onClick={handleCloseModal}
-              className="absolute top-6 right-6 p-2 rounded-full bg-secondary/80 text-foreground border border-border hover:bg-secondary transition-colors z-[110] cursor-pointer"
+              className="absolute top-6 right-6 p-2 rounded-full bg-secondary/80 text-foreground border border-border hover:bg-secondary transition-colors z-[110]"
             >
               <X size={20} />
             </button>
 
-            <div 
-              ref={containerRef}
-              onMouseMove={handleMouseMove}
-              onMouseLeave={() => !isZoomedIn && setMousePos({ x: 0, y: 0 })}
-              className="relative max-w-4xl max-h-[85vh] w-full h-full flex items-center justify-center overflow-hidden rounded-xl border border-border bg-background/40"
+            {/* Image Wrapper */}
+            <motion.div
+              initial={{ scale: 0.95, y: 15 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 15 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()} 
+              className="relative max-w-4xl max-h-[85vh] rounded-xl overflow-hidden shadow-2xl border border-border bg-background/50 cursor-default"
             >
-              <motion.img
+              <img
                 src={selectedImage}
                 alt="Expanded Preview"
-                animate={{ 
-                  scale: isZoomedIn ? 2 : 1,
-                  x: isZoomedIn ? mousePos.x : 0,
-                  y: isZoomedIn ? mousePos.y : 0
-                }}
-                transition={{ type: "spring", damping: 30, stiffness: 250 }}
-                onClick={() => setIsZoomedIn(!isZoomedIn)}
-                className={`max-w-full max-h-[85vh] object-contain block mx-auto ${
-                  isZoomedIn ? "cursor-zoom-out" : "cursor-zoom-in"
-                }`}
+                className="max-w-full max-h-[85vh] object-contain block mx-auto"
               />
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
