@@ -31,7 +31,7 @@ const CertificatesGallery = () => {
             <header className="sticky top-0 z-50 backdrop-blur-xl bg-background/80 border-b border-border">
                 <div className="container mx-auto flex items-center gap-4 py-4 px-4">
                     <Link
-                        to="/"
+                        to="/#certificates"
                         className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                     >
                         <ArrowLeft size={16} />
