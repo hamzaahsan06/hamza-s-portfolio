@@ -2,9 +2,6 @@
 
 A premium, modern portfolio website built to showcase the intersection of systematic engineering and creative digital design. This repository serves as a professional portfolio featuring software projects, verified certifications, and a full-scale graphic design gallery.
 
-[![Deployment Status](https://img.shields.io/badge/Deployment-Vercel-success?style=flat&logo=vercel)](https://vercel.com)
-[![Tech Stack](https://img.shields.io/badge/Stack-React%20%7C%20TypeScript%20%7C%20Tailwind-blue?style=flat)](https://react.dev)
-
 ---
 
 ## Key Features
