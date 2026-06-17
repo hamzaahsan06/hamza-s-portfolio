@@ -53,23 +53,3 @@ const Index = () => {
 };
 
 export default Index;
-
-// const Index = () => {
-//   return (
-//     <div className="min-h-screen bg-background">
-//       <Navbar />
-//       <HeroSection />
-//       <AboutSection />
-//       <SkillsSection />
-//       <TimelineSection />
-//       <PortfolioSection />
-//       <CertificatesSection />
-//       <ResumeSection />
-//       <GraphicsSection />
-//       <ContactSection />
-//       <Footer />
-//     </div>
-//   );
-// };
-
-// export default Index;
