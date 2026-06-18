@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, X } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -17,7 +17,7 @@ const graphics = [
   },
   {
     title: "LinkedIn Banner",
-    desc: "Professional banner design for a Computer Systems student profile.",
+    desc: "Professional banner design for a Computer System Engineer profile.",
     image: linkedinBanner,
   },
   {
@@ -44,9 +44,25 @@ const graphics = [
 
 const GraphicsGallery = () => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [isZoomedIn, setIsZoomedIn] = useState<boolean>(false);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleCloseModal = () => {
     setSelectedImage(null);
+    setIsZoomedIn(false);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isZoomedIn || !containerRef.current) return;
+    
+    const { left, top, width, height } = containerRef.current.getBoundingClientRect();
+    
+    // Tracks your cursor perfectly and pans the image relative to where your mouse is pointing
+    const x = ((e.clientX - left) / width - 0.5) * -120;
+    const y = ((e.clientY - top) / height - 0.5) * -120;
+    
+    setMousePos({ x, y });
   };
 
   return (
@@ -98,39 +114,48 @@ const GraphicsGallery = () => {
         </div>
       </main>
 
-      {/* CLEAN POPUP LIGHTBOX */}
+      {/* DYNAMIC TRACKING LIGHTBOX MODAL */}
       <AnimatePresence>
         {selectedImage && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={handleCloseModal}
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-background/90 backdrop-blur-md cursor-pointer select-none"
+            onClick={handleCloseModal} // Clicking background pops image away completely
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-background/90 backdrop-blur-md cursor-default select-none"
           >
-            {/* Close Button */}
+            {/* Top-Right Close Button */}
             <button 
               onClick={handleCloseModal}
-              className="absolute top-6 right-6 p-2 rounded-full bg-secondary/80 text-foreground border border-border hover:bg-secondary transition-colors z-[110]"
+              className="absolute top-6 right-6 p-2 rounded-full bg-secondary/80 text-foreground border border-border hover:bg-secondary transition-colors z-[110] cursor-pointer"
             >
               <X size={20} />
             </button>
 
-            {/* Image Wrapper */}
-            <motion.div
-              initial={{ scale: 0.95, y: 15 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 15 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              onClick={(e) => e.stopPropagation()} 
-              className="relative max-w-4xl max-h-[85vh] rounded-xl overflow-hidden shadow-2xl border border-border bg-background/50 cursor-default"
+            {/* Content Masking Viewport */}
+            <div 
+              ref={containerRef}
+              onMouseMove={handleMouseMove}
+              onClick={(e) => {
+                e.stopPropagation(); // Stops backdrop click handler from closing the view
+                setIsZoomedIn(!isZoomedIn); // Smoothly triggers regular click to zoom-in/out
+              }}
+              className={`relative max-w-4xl max-h-[85vh] w-full h-full flex items-center justify-center overflow-hidden rounded-xl border border-border bg-background/40 ${
+                isZoomedIn ? "cursor-zoom-out" : "cursor-zoom-in"
+              }`}
             >
-              <img
+              <motion.img
                 src={selectedImage}
                 alt="Expanded Preview"
-                className="max-w-full max-h-[85vh] object-contain block mx-auto"
+                animate={{ 
+                  scale: isZoomedIn ? 2.2 : 1,
+                  x: isZoomedIn ? mousePos.x : 0,
+                  y: isZoomedIn ? mousePos.y : 0
+                }}
+                transition={{ type: "spring", damping: 30, stiffness: 220 }}
+                className="max-w-full max-h-[85vh] object-contain block mx-auto pointer-events-none"
               />
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
