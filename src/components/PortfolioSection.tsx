@@ -34,7 +34,7 @@ const PortfolioSection = () => {
             Selected <span className="text-gradient">Projects</span>
           </h2>
           <p className="text-muted-foreground text-sm leading-relaxed mb-8">
-            A collection of projects built through dedicated development hours and continuous learning.
+            A collection of projects built through dedicated development hours and continuous learning. <br />
             Click on any project link to check out the GitHub repository.
           </p>
         </motion.div>
