@@ -33,8 +33,9 @@ const PortfolioSection = () => {
           <h2 className="font-heading text-3xl md:text-4xl font-bold mb-4">
             Selected <span className="text-gradient">Projects</span>
           </h2>
-          <p className="text-muted-foreground text-sm leading-relaxed mb-8">
-          A collection of projects built through dedicated development hours and continuous learning. Click on any project link to check out the GitHub repository.
+          <p className="text-xs text-muted-foreground mt-2 max-w-md mx-auto text-center balance">
+            A collection of projects built through dedicated development hours and continuous learning.
+            Click on any project link to check out the GitHub repository.
           </p>
         </motion.div>
 
