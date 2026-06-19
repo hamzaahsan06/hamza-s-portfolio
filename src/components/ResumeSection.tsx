@@ -64,7 +64,7 @@ const ResumeSection = () => {
 
         <div className="text-center">
           <a
-            href="/resume.jpg"
+            href="/resume.png"
             download="Hamza_Ahsan_Resume.jpg"
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-heading text-sm font-semibold hover:opacity-90 transition-opacity glow"
           >
