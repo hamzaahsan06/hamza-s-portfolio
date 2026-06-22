@@ -4,10 +4,10 @@ const skills = [
   { name: "Project Management", level: 80 },
   { name: "Mathematical Analysis", level: 75 },
   { name: "Teaching", level: 75 },
+  { name: "Computer Programming", level: 75 },
   { name: "Problem Solving", level: 70 },
-  { name: "Computer Programming", level: 65 },
   { name: "Backend Development", level: 55 },
-  { name: "Python", level: 40 },
+  { name: "Python", level: 50 },
 
 
 ];
