@@ -6,7 +6,7 @@ import AboutSection from "@/components/AboutSection";
 import SkillsSection from "@/components/SkillsSection";
 import TimelineSection from "@/components/TimelineSection";
 import PortfolioSection from "@/components/PortfolioSection";
-import GraphicsSection from "@/components/GraphicsSection";
+// import GraphicsSection from "@/components/GraphicsSection";
 import ResumeSection from "@/components/ResumeSection";
 import CertificatesSection from "@/components/CertificatesSection";
 import ContactSection from "@/components/ContactSection";
@@ -45,7 +45,7 @@ const Index = () => {
       <PortfolioSection />
       <CertificatesSection />
       <ResumeSection />
-      <GraphicsSection />
+      {/* <GraphicsSection /> */}
       <ContactSection />
       <Footer />
     </div>

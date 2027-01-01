@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
-import GraphicsGallery from "./pages/GraphicsGallery";
+// import GraphicsGallery from "./pages/GraphicsGallery";
 import CertificatesGallery from "./pages/CertificatesGallery";
 import NotFound from "./pages/NotFound";
 
@@ -18,7 +18,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/graphics" element={<GraphicsGallery />} />
+          {/* <Route path="/graphics" element={<GraphicsGallery />} /> */}
           <Route path="/certificates" element={<CertificatesGallery />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
