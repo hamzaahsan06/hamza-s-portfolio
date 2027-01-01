@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, X } from "lucide-react";
+import { ArrowLeft, ExternalLink, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import AICertificate from "@/assets/AI-course.jpg";
 import EntryTestCertificate from "@/assets/entry-test-certificate.jpg";
