@@ -5,11 +5,23 @@ import { Link } from "react-router-dom";
 import AICertificate from "@/assets/AI-course.jpg";
 import EntryTestCertificate from "@/assets/entry-test-certificate.jpg";
 
-const certificates = [
+type CertificateItem = {
+    title: string;
+    desc: string;
+    image: string;
+    verificationUrl?: string;
+    verificationLabel?: string;
+};
+
+
+
+const certificates: CertificateItem[] = [
     {
         title: "AI Profesional Certificate",
         desc: "A program that builds hands-on AI fluency across six key domains, covering responsible AI use and the skills today's employers demand.",
         image: AICertificate,
+        verificationUrl: "https://www.coursera.org/account/accomplishments/professional-cert/O82JE88LY3AA",
+        verificationLabel: "Verify credential",
     },
     {
         title: "High Achiever Reward",
@@ -68,6 +80,18 @@ const CertificatesGallery = () => {
                                 <p className="text-xs text-muted-foreground mt-1">
                                     {item.desc}
                                 </p>
+                                {item.verificationUrl && (
+                                    <a
+                                        href={item.verificationUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={(e) => e.stopPropagation()}
+                                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                                    >
+                                        <span>{item.verificationLabel ?? "Certificate confirmation link"}</span>
+                                        <ExternalLink size={13} />
+                                    </a>
+                                )}
                             </div>
                         </div>
                     ))}
@@ -85,7 +109,7 @@ const CertificatesGallery = () => {
                         className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 bg-background/90 backdrop-blur-md cursor-pointer select-none"
                     >
                         {/* Close Button */}
-                        <button 
+                        <button
                             onClick={handleCloseModal}
                             className="absolute top-6 right-6 p-2 rounded-full bg-secondary/80 text-foreground border border-border hover:bg-secondary transition-colors z-[110]"
                         >
@@ -98,14 +122,14 @@ const CertificatesGallery = () => {
                             animate={{ scale: 1, y: 0 }}
                             exit={{ scale: 0.95, y: 15 }}
                             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                            onClick={(e) => e.stopPropagation()} 
+                            onClick={(e) => e.stopPropagation()}
                             className="relative max-w-4xl max-h-[85vh] rounded-xl overflow-hidden shadow-2xl border border-border bg-background/50 cursor-default"
                         >
                             <img
                                 src={selectedImage}
                                 alt="Expanded Preview"
                                 className="max-w-full max-h-[85vh] object-contain block mx-auto"
-                              />
+                            />
                         </motion.div>
                     </motion.div>
                 )}
